@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ندوتي حبيبتي.. 🤍</title>
+    <style>
+        :root {
+            --bg-dark: #0d0d12; /* خلفية داكنة راقية مريحة جداً */
+            --card-bg: rgba(25, 25, 35, 0.65); /* كارت زجاجي داكن */
+            --text-gold: #e5c158; /* لون ذهبي هادئ للعنوان والمناسبات */
+            --text-light: #e2e8f0; /* لون أبيض مطفي مريح للعين */
+            --heart-glow: rgba(255, 105, 180, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* تأثير القلوب المضيئة المتساقطة في الخلفية الداكنة */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 117, 151, 0.4);
+            font-size: 18px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fallAndGlow linear infinite;
+            filter: drop-shadow(0 0 5px rgba(255, 117, 151, 0.6));
+        }
+
+        @keyframes fallAndGlow {
+            0% {
+                transform: translateY(-10vh) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(110vh) translateX(50px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* الكارت الزجاجي الداكن الفخم */
+        .card-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 45px 35px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 
+                        0 0 40px rgba(255, 117, 151, 0.05);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes cardAppear {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* برواز الصورة الراقي بلمعة خفيفة */
+        .photo-frame {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            padding: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.6s ease;
+        }
+
+        .card-container:hover .photo-frame img {
+            transform: scale(1.08);
+        }
+
+        /* العناوين والرسالة */
+        h1 {
+            color: var(--text-gold);
+            font-size: 1.7rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(229, 193, 88, 0.2);
+        }
+
+        .message-box {
+            color: var(--text-light);
+            line-height: 1.9;
+            font-size: 1.08rem;
+            text-align: justify;
+            margin-bottom: 35px;
+        }
+
+        .message-box p {
+            margin-bottom: 18px;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: textFadeIn 0.8s ease-out forwards;
+        }
+
+        /* ظهور الجمل بشكل متتالي فخم */
+        .message-box p:nth-child(1) { animation-delay: 0.4s; }
+        .message-box p:nth-child(2) { animation-delay: 1.4s; }
+        .message-box p:nth-child(3) { animation-delay: 2.4s; }
+        .message-box p:nth-child(4) { 
+            animation-delay: 3.4s; 
+            color: #ff8fa3; 
+            text-shadow: 0 0 10px rgba(255, 143, 163, 0.3);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        @keyframes textFadeIn {
+            to {
+                transform: translateY(0);
+                opacity: 0.95;
+            }
+        }
+
+        /* زر تشغيل الموسيقى الراقي */
+        .player-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 143, 163, 0.3);
+            color: #ff8fa3;
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 5px rgba(255, 143, 163, 0.2);
+        }
+
+        .player-btn:hover {
+            background: rgba(255, 143, 163, 0.1);
+            border-color: #ff8fa3;
+            box-shadow: 0 0 15px rgba(255, 143, 163, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* حركة نبضات الصوت */
+        .audio-wave {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            width: 18px;
+            height: 14px;
+        }
+
+        .audio-wave span {
+            width: 2.5px;
+            background-color: currentColor;
+            height: 25%;
+            border-radius: 2px;
+        }
+
+        .active-music .audio-wave span {
+            animation: jump 0.8s ease-in-out infinite alternate;
+        }
+        .active-music .audio-wave span:nth-child(2) { animation-delay: 0.15s; }
+        .active-music .audio-wave span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes jump {
+            0% { height: 25%; }
+            100% { height: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- كارت المصالحة الفخم -->
+    <div class="card-container">
+        <div class="photo-frame">
+            <!-- صورتكم هنا (us.jpg) -->
+            <img src="WhatsApp Image 2026-06-12 at 10.24.03 PM.jpeg" alt="عبودك وندى">
+        </div>
+
+        <h1>دودو حبيبتي🤍</h1>
+
+        <div class="message-box">
+            <p>عارف إن بينا زعل وكلام كتير، وعارف إني يمكن قصرت في إني أوصلك اللي جوايا صح، بس في حاجة واحدة عمري ما اختلفت فيها... إنك غالية عليا جدًا.</p>
+            
+            <p>أنا مش بكتبلك عشان أكسب نقاش ولا عشان أضغط عليكي، أنا بكتبلك عشان أوحشتي قلبي بجد. وحشني كلامك وضحكتك وطريقتك وكل التفاصيل الصغيرة اللي كانت بتخلّي يومي أحلى.</p>
+            
+            <p>لو كنت زعلتك في يوم فحقك عليا، ولو كنت فهمتيني غلط فكان نفسي تسمعيني. كل اللي بطلبه إنك تدي فرصة لكلمة هادية بينا، لأن مكانك عندي لسه زي ما هو ويمكن أكبر كمان.</p>
+            
+            <p>خليكي عارفة إن ندا بالنسبة لعبدو مش مجرد شخص عدى في حياته، دي حد كان بيتمنى يفضل جنبه وهو بيحقق كل حاجة حلوة في الدنيا.</p>
+        </div>
+
+        <!-- زرار الموسيقى الأنيق -->
+        <button class="player-btn" id="musicController">
+            <div class="audio-wave">
+                <span></span><span></span><span></span>
+            </div>
+            <span id="btnLabel">شغلي الاعنيه هاا ✨</span>
+        </button>
+    </div>
+
+    <!-- ملف الأغنية (song.mp3) -->
+    <audio id="romanticSong" src="WhatsApp Video 2026-06-12 at 9.34.05 PM.mp4" loop></audio>
+
+    <script>
+        // دالة لإنشاء القلوب المتساقطة والمضيئة بالخلفية
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            
+            // اختيار شكل عشوائي للقلب
+            const heartTypes = ['❤️', '💖', '✨', '🤍'];
+            heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // إعدادات عشوائية للحركة والسرعة والمكان
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 4 + 4 + 's'; // من 4 لـ 8 ثواني للتساقط الهادئ
+            heart.style.fontSize = Math.random() * 12 + 14 + 'px';
+            
+            document.body.appendChild(heart);
+
+            // مسح العنصر بعد ما ينزل تحت خالص
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // تشغيل تساقط القلوب بشكل مستمر كل 400 مللي ثانية
+        setInterval(spawnHeart, 450);
+
+        // كود تشغيل وتحكّم الموسيقى
+        const audio = document.getElementById('romanticSong');
+        const triggerBtn = document.getElementById('musicController');
+        const label = document.getElementById('btnLabel');
+
+        triggerBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    triggerBtn.classList.add('active-music');
+                    label.innerText = "صوت يلامس المشاعر..";
+                }).catch(e => console.log("المتصفح يطلب تفاعل المستخدم أولاً"));
+            } else {
+                audio.pause();
+                triggerBtn.classList.remove('active-music');
+                label.innerText = "بحبككككككككك والله   ✨";
+            }
+        });
+
+        // تشغيل تلقائي ناعم إذا سمح المتصفح بذلك
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                audio.play().then(() => {
+                    triggerBtn.classList.add('active-music');
+                    label.innerText = "صوت يلامس المشاعر..";
+                }).catch(() => {});
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
